@@ -15,7 +15,7 @@ def validate(plan, override=None):
     errors = []
     if not isinstance(plan, dict):
         return ['Plan must be a JSON object.']
-    limit = override if override is not None else plan.get('max_clip_seconds', 10)
+    limit = override if override is not None else plan.get('max_clip_seconds', 30)
     if not number(limit) or limit <= 0:
         return ['max_clip_seconds must be a positive number.']
     segments = plan.get('segments')

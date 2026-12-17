@@ -1,6 +1,14 @@
-# Muse Video Prompt
+# Muse Video Prompt v2.0（全面适配 Muse Video 2）
 
-面向 Muse 等文生视频工具的视频提示词 skill：通过逐题导演访谈，将文字创意扩写为详细的镜头、动作、画面和声音提示词；也支持根据参考视频逐帧整理画面、分析镜头并反推提示词。
+面向 **Muse Video 2（`muse-video-2.0`）** 等文生视频工具的视频提示词导演 Skill：支持 **4–30 秒单段多镜时间线 / 一镜到底长拍、原生对白与对口型音轨、`@Image1..20` / `@Video1..5` / `@Audio1..5` 多模态参考分工、多轮局部编辑（Restyle/Swap）与视频续写（Extend）**，并通过逐题导演访谈与三轮审查交付中英双语提示词；也支持参考视频逐帧反推提示词。
+
+## v2.0 核心升级
+
+- **4–30 秒双模式模板**：区分「多镜时间线模式（`1. [0–8s] ... 2. [8–18s] ... Sound:`）」与「单镜长拍模式（20 秒以上显式防跳切 `one continuous shot, no cuts`）」，并依据 Meta 官方片长策略拆分长片。
+- **原生对白与声景控制**：显式声明语种与语气、精准加引号台词（每句仅出现一次）、动作拟音、`Sound:` 汇总层、`no speech / no music` 守卫、以及 `@Audio1` 音色克隆与 `Copy the audio from @Audio1 as is.` 严格口型同步模板。
+- **多模态参考零漂移绑定**：标准化大小写敏感标签 `@ImageN` / `@VideoN` / `@AudioN`，落实“外观交给参考图、动作镜头声音交给文本”的分工铁律与多视角角色设定表规范。
+- **多轮编辑与续写专项**：提供直白局部修改指令（`restyle @Video1, do not continue it`）与 `previous_video` 无缝续写规范；分镜校验脚本 `validate_storyboard.py` 默认上限升级至 30 秒。
+- 详见 [Muse Video 2 专项写法](references/muse-video-2.md)。
 
 ## 功能
 
